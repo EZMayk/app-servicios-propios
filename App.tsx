@@ -8,13 +8,13 @@ import {
   Platform,
   Pressable,
   RefreshControl,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
 } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 type Producto = {
   id: string;
@@ -31,7 +31,10 @@ type FormProducto = {
   stock: string;
 };
 
-const API_BASE_URL = 'http://192.168.0.105:3000';
+const API_BASE_URL =
+  Platform.OS === 'web'
+    ? 'http://localhost:3000'
+    : 'https://nokia-mystery-penny-pump.trycloudflare.com';
 
 const initialForm: FormProducto = {
   nombre: '',
@@ -239,12 +242,13 @@ export default function App() {
   );
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="light" />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.keyboardView}
-      >
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.safeArea}>
+        <StatusBar style="light" />
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          style={styles.keyboardView}
+        >
         <View style={styles.header}>
           <Text style={styles.eyebrow}>Gestion comercial</Text>
           <Text style={styles.title}>Inventario de productos</Text>
@@ -389,8 +393,9 @@ export default function App() {
             />
           )}
         </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
